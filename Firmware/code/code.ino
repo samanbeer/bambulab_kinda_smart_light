@@ -1,13 +1,10 @@
 #include "RMaker.h"
 #include "WiFi.h"
 #include <network_provisioning/manager.h>
-#include <network_provisioning/scheme_ble.h>
-
-const char *WIFI_SSID = "wifi_ssid";
-const char *WIFI_PASS = "wifi_password";
+#include <network_provisioning/scheme_softap.h>
 
 const char *SERVICE_NAME = "PROV_XIAO_SWITCH";
-const char *POP_PIN = "12345678";  //  PIN for pairing with ESP RainMaker app
+const char *POP_PIN = "12345678";  // PIN for pairing with ESP RainMaker app
 
 // name of switches how they appear in google home
 const char *NAME_CH1 = "Bambu Light";
@@ -30,10 +27,13 @@ int lastSw2State = HIGH;
 void sysProvEvent(arduino_event_t *sys_event) {
   switch (sys_event->event_id) {
     case ARDUINO_EVENT_WIFI_STA_GOT_IP:
-      digitalWrite(PIN_LED_WIFI, LOW);  
+      Serial.print("Wi-Fi pripojeno, IP: ");
+      Serial.println(WiFi.localIP());
+      digitalWrite(PIN_LED_WIFI, LOW);
       break;
     case ARDUINO_EVENT_WIFI_STA_DISCONNECTED:
-      digitalWrite(PIN_LED_WIFI, HIGH); 
+      Serial.println("Wi-Fi odpojeno.");
+      digitalWrite(PIN_LED_WIFI, HIGH);
       break;
     default:
       break;
@@ -58,10 +58,10 @@ void write_callback(Device *device, Param *param, const param_val_t val, void *p
   }
 }
 
-void startBleProvisioning() {
+void startSoftApProvisioning() {
   network_prov_mgr_config_t config = {
-    .scheme = network_prov_scheme_ble,
-    .scheme_event_handler = NETWORK_PROV_SCHEME_BLE_EVENT_HANDLER_FREE_BLE
+    .scheme = network_prov_scheme_softap,
+    .scheme_event_handler = NETWORK_PROV_EVENT_HANDLER_NONE
   };
   network_prov_mgr_init(config);
 
@@ -75,7 +75,13 @@ void startBleProvisioning() {
       SERVICE_NAME,
       NULL
     );
+
+    Serial.println("\n--- PAROVANI ESP RAINMAKER (Wi-Fi SoftAP) ---");
+    Serial.printf("Wi-Fi sit: %s | PIN: %s\n", SERVICE_NAME, POP_PIN);
+    Serial.println("Otevri odkaz a naskenuj QR kod v aplikaci:");
+    Serial.printf("https://rainmaker.espressif.com/qrcode.html?data={\"ver\":\"v1\",\"name\":\"%s\",\"pop\":\"%s\",\"transport\":\"softap\"}\n\n", SERVICE_NAME, POP_PIN);
   } else {
+    Serial.println("Zarizeni je jiz sparovane, pripojuji k ulozene Wi-Fi...");
     network_prov_mgr_deinit();
     WiFi.begin();
   }
@@ -83,6 +89,7 @@ void startBleProvisioning() {
 
 void setup() {
   Serial.begin(115200);
+  delay(1500);
 
   pinMode(PIN_MOSFET_1, OUTPUT);
   pinMode(PIN_MOSFET_2, OUTPUT);
@@ -95,6 +102,9 @@ void setup() {
   pinMode(PIN_SW_2, INPUT_PULLUP);
   lastSw1State = digitalRead(PIN_SW_1);
   lastSw2State = digitalRead(PIN_SW_2);
+
+  WiFi.mode(WIFI_STA);
+  WiFi.onEvent(sysProvEvent);
 
   Node my_node = RMaker.initNode("XIAO 2CH Switch");
 
@@ -111,13 +121,7 @@ void setup() {
   RMaker.enableTZService();
   RMaker.start();
 
-  WiFi.onEvent(sysProvEvent);
-
-  if (strlen(WIFI_SSID) > 0 && strcmp(WIFI_SSID, "wifi_ssid") != 0) {
-    WiFi.begin(WIFI_SSID, WIFI_PASS);
-  }
-
-  startBleProvisioning();
+  startSoftApProvisioning();
 }
 
 void loop() {
