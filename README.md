@@ -167,7 +167,7 @@ So that why I creaed a small PCB for it, so it is not as messy as old setup, wit
 
 ---
 
-## BIULD 
+## BUILD 
 
 ### Photos:
 
