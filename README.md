@@ -27,7 +27,7 @@ So that why I creaed a small PCB for it, so it is not as messy as old setup, wit
 
 1. **Very Smart:** Its connected to internet and it could be controlled anywhere from the world with google home or ESP RainMaker app from Espressif
 2. **Fuse:** My printet can output maximum of 500mA so there is fuse pocket to protect printer if something bad happens.
-3. **PWM:** Mechanical switches could only turn it ON and OFF. With this I can control the Exact Brightness i need for light or speed of the fan.
+3. **PWM:** Mechanical switches could only turn it ON and OFF. With this I can control the Exact Brightness i need for light.
 
 ---
 
@@ -96,7 +96,7 @@ So that why I creaed a small PCB for it, so it is not as messy as old setup, wit
    - Solder both mosfets (also with correct orientation ofcourse) and cut the legs under the board so they fit in case
 4. **Final:**
    - Place the PCB into the case.
-5- DONE
+   5- DONE
 
 ---
 
@@ -120,15 +120,15 @@ So that why I creaed a small PCB for it, so it is not as messy as old setup, wit
 
 - The red LED turns ON (waiting for Wi-Fi connection).
 
-### 3. Pairing & Google Home Integration
 
-- Open the **ESP RainMaker** app -> tap **+ Add Device** -> **BLE**.
-
-- Select **`PROV_XIAO_SWITCH`**, enter PIN **`12345678`**, and select your Wi-Fi in list.
-
-- The red LED turns OFF once connected; **Bambu Light** and **Bambu Extruder Fan** appear in the app.
-
+### 3. Pairing (Wi-Fi SoftAP) & Google Home Integration
+- After flashing, open **Serial Monitor** (115200 baud). The XIAO ESP32-C3 starts a temporary Wi-Fi access point (`PROV_XIAO_SWITCH`) and prints a pairing QR code link.
+- Open the **ESP RainMaker** app -> tap **+ Add Device** and scan the QR code from the Serial Monitor link *(or tap **I don't have a QR code** -> **SoftAP**, connect to the `PROV_XIAO_SWITCH` Wi-Fi network, and enter PIN `12345678`)*.
+- Choose your home **2.4 GHz Wi-Fi** network and enter its password.
+- Once connected, the SoftAP turns off, the red LED turns **OFF**, and **Bambu Light** (with PWM dimming) and **Bambu Extruder Fan** appear in the app.
 - In the **Google Home** app: go to **Devices** -> **+ Add** -> **Works with Google** -> link your **ESP RainMaker** account.
+
+---
 
 
 
@@ -166,5 +166,24 @@ So that why I creaed a small PCB for it, so it is not as messy as old setup, wit
 3. **Use it :D** now you can say: "Hey google, Turn on my light on printer."  
 
 ---
+
+## BIULD 
+
+### Photos:
+
+<p align="center">
+  <img src="images/build1.jpg" alt="build1" width="48%">
+  <img src="images/build2.jpg" alt="boild2" width="48%">
+  <img src="images/build3.jpg" alt="boild2" width="60%">
+</p>
+
+
+
+### Videos
+
+**Video 1** showing Gemini control it: https://youtu.be/SC1-qJlmMWk
+**Video 2** showing it being controlled via google home app: https://youtu.be/OrS3f-JXrO4
+
+
 
 - Designed by **Šámot** in [Hack Club Forge](https://forge.hackclub.com/projects/3035) project.
