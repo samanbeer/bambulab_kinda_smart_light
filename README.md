@@ -182,6 +182,7 @@ So that why I creaed a small PCB for it, so it is not as messy as old setup, wit
 ### Videos
 
 **Video 1** showing Gemini control it: https://youtu.be/SC1-qJlmMWk
+
 **Video 2** showing it being controlled via google home app: https://youtu.be/OrS3f-JXrO4
 
 
